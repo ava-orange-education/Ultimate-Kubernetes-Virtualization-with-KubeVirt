@@ -1,0 +1,38 @@
+apiVersion: kubevirt.io/v1
+kind: VirtualMachine
+metadata:
+  name: production-vm
+  namespace: production
+spec:
+  running: true
+  template:
+    metadata:
+      labels:
+        app: my-vm
+    spec:
+      domain:
+        cpu:
+          cores: 4
+        memory:
+          guest: 8Gi
+        devices:
+          interfaces:
+            - name: default
+              masquerade: {}
+          disks:
+            - name: rootdisk
+              disk:
+                bus: virtio
+            - name: datadisk
+              disk:
+                bus: virtio
+      volumes:
+        - name: rootdisk
+          containerDisk:
+            image: kubevirt/fedora-cloud-container-disk-demo
+        - name: datadisk
+          persistentVolumeClaim:
+            claimName: data-pvc
+      networks:
+        - name: default
+          pod: {}

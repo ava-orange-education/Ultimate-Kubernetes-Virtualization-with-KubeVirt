@@ -1,0 +1,18 @@
+apiVersion: "k8s.cni.cncf.io/v1"
+kind: NetworkAttachmentDefinition
+metadata:
+  name: app-secondary-network
+spec:
+  config: |
+    {
+      "cniVersion": "0.3.1",
+      "type": "bridge",
+      "bridge": "br0",
+      "ipam": {
+        "type": "host-local",
+        "subnet": "10.10.0.0/24",
+        "rangeStart": "10.10.0.50",
+        "rangeEnd": "10.10.0.100",
+        "gateway": "10.10.0.1"
+      }
+    }

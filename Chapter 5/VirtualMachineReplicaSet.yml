@@ -1,0 +1,28 @@
+apiVersion: kubevirt.io/v1
+kind: VirtualMachineInstanceReplicaSet
+metadata:
+  name: nginx-vm-replicaset
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: nginx-vm
+  template:
+    metadata:
+      labels:
+        app: nginx-vm
+    spec:
+      domain:
+        devices:
+          disks:
+            - name: containerdisk
+              disk:
+                bus: virtio
+        resources:
+          requests:
+            memory: 2Gi
+            cpu: "2"
+      volumes:
+        - name: containerdisk
+          containerDisk:
+            image: kubevirt/cirros-container-disk-demo

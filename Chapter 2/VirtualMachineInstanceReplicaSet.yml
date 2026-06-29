@@ -1,0 +1,15 @@
+apiVersion: kubevirt.io/v1
+kind: VirtualMachineInstanceReplicaSet
+metadata:
+  name: my-replicated-vm
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: replicated-vm
+  template:
+    spec:
+      domain:
+        resources:
+          requests:
+            memory: "4Gi"
